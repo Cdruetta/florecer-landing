@@ -1,156 +1,879 @@
+
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Florecer · Registrá tu ciclo sin regalar tus datos</title>
-<meta name="description" content="Florecer es una app para anotar tu período y ver cuándo viene el próximo. Sin cuenta, sin nube y sin publicidad: todo queda en tu celular.">
-<meta name="theme-color" content="#fff6f8">
+
+<title>Florecer | Seguimiento menstrual privado</title>
+
+<meta name="description" content="Registrá tu ciclo menstrual, consultá tu calendario y conocé tus próximas fechas con Florecer. Sin cuenta y sin publicidad.">
+<meta name="theme-color" content="#fff8f5">
+<meta name="color-scheme" content="light dark">
+
 <meta property="og:type" content="website">
-<meta property="og:title" content="Florecer · Registrá tu ciclo sin regalar tus datos">
-<meta property="og:description" content="Sin cuenta, sin nube y sin publicidad. Todo queda en tu celular.">
-<!-- TODO: subí una imagen de 1200x630 y descomentá estas dos líneas para que WhatsApp e Instagram muestren vista previa
-<meta property="og:image" content="https://cdruetta.github.io/florecer-landing/preview.png">
+<meta property="og:title" content="Florecer | Tu ciclo, tu privacidad">
+<meta property="og:description" content="Registrá tu ciclo menstrual sin crear una cuenta ni compartir tus registros personales.">
+<meta property="og:locale" content="es_AR">
+
 <meta name="twitter:card" content="summary_large_image">
--->
+<meta name="twitter:title" content="Florecer | Tu ciclo, tu privacidad">
+<meta name="twitter:description" content="Una manera sencilla y privada de registrar tu ciclo menstrual.">
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<!-- TODO: medición que respeta la privacidad (Plausible). Creá tu cuenta, poné tu dominio y descomentá:
-<script defer data-domain="TU-DOMINIO" src="https://plausible.io/js/script.js"></script>
--->
+
 <style>
-:root{--bg:#fff8f5;--surface:#ffffff;--text:#2b1630;--muted:#6a5570;--pink:#c93a6b;--pink-soft:#fbe6ec;--border:#efd5dc;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1226;--surface:#2a1a36;--text:#fbeef3;--muted:#c9b5d0;--pink:#f06a97;--pink-soft:#3b2148;--border:#432a52;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1d1226;--surface:#2a1a36;--text:#fbeef3;--muted:#c9b5d0;--pink:#f06a97;--pink-soft:#3b2148;--border:#432a52;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",system-ui,sans-serif;line-height:1.7;font-size:1.05rem}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;margin:0}
-a{color:var(--pink)}
-.wrap{max-width:900px;margin:0 auto;padding:0 22px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
-.logo{font-family:Fraunces,Georgia,serif;font-size:1.5rem;font-weight:600}
-.logo span{color:var(--pink)}
-.btn{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;font-weight:700;padding:13px 26px;border-radius:12px;transition:opacity .2s}
-.btn:hover{opacity:.88}
-.btn.small{padding:9px 18px;font-size:.95rem}
-:root[data-theme="dark"] .btn,:root:not([data-theme="light"]) .btn{color:#1d1226}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .btn{color:#fff}}
-.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center;padding:36px 0 64px}
-.hero h1{font-size:clamp(2.1rem,5vw,3.3rem)}
-.hero h1 em{color:var(--pink)}
-.hero p{color:var(--muted);font-size:1.15rem;margin:18px 0 26px;max-width:520px}
-.note{display:block;color:var(--muted);font-size:.9rem;margin-top:12px}
-figure{margin:0;text-align:center}
-figure svg{width:100%;max-width:250px}
-figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
-section{padding:44px 0}
-h2{font-size:clamp(1.6rem,3.6vw,2.2rem);margin-bottom:16px}
-.lead{color:var(--muted);max-width:600px;margin:0 0 26px}
-ul.feat{list-style:none;padding:0;margin:0;display:grid;gap:18px}
-ul.feat li{padding-left:18px;border-left:3px solid var(--pink-soft)}
-ul.feat b{font-family:Fraunces,Georgia,serif;font-size:1.15rem;font-weight:600;display:block}
-ul.feat span{color:var(--muted)}
-.aviso{background:var(--pink-soft);border-radius:14px;padding:16px 20px;margin-top:28px;font-size:.98rem}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:30px}
-.box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
-.box h3{font-size:1.2rem;margin-bottom:10px}
-.box ol,.box ul{margin:0;padding-left:20px;color:var(--muted)}
-.box li{margin-bottom:6px}
-.privacy{background:var(--pink-soft);border-radius:20px;padding:38px 30px}
-.privacy p{max-width:620px;margin:0 0 12px}
-.privacy p:last-child{margin:0}
-details{border-bottom:1px solid var(--border);padding:14px 0}
-summary{cursor:pointer;font-weight:700}
-details p{color:var(--muted);margin:10px 0 0}
-.final{text-align:center;padding:50px 0 60px}
-.final p{color:var(--muted);margin:0 0 22px}
-footer{border-top:1px solid var(--border);padding:28px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
-.made{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
-.made img{height:34px;width:auto;border-radius:6px;background:#fff}
-@media(max-width:760px){.hero,.two{grid-template-columns:1fr}.hero{text-align:center}.hero p{margin-left:auto;margin-right:auto}figure{order:-1}}
+:root {
+  color-scheme: light;
+  --bg: #fff8f5;
+  --surface: #ffffff;
+  --text: #2b1630;
+  --muted: #6a5570;
+  --pink: #b92f60;
+  --pink-hover: #98234e;
+  --pink-soft: #fbe6ec;
+  --border: #efd5dc;
+  --green: #287c5b;
+  --shadow: 0 12px 35px rgba(65, 27, 53, .07);
+  --focus: #8c2450;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1d1226;
+  --surface: #2a1a36;
+  --text: #fbeef3;
+  --muted: #c9b5d0;
+  --pink: #f47ba2;
+  --pink-hover: #ff9ab8;
+  --pink-soft: #3b2148;
+  --border: #51375d;
+  --green: #8bd8b3;
+  --shadow: 0 12px 35px rgba(0, 0, 0, .2);
+  --focus: #ffb4cb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1d1226;
+    --surface: #2a1a36;
+    --text: #fbeef3;
+    --muted: #c9b5d0;
+    --pink: #f47ba2;
+    --pink-hover: #ff9ab8;
+    --pink-soft: #3b2148;
+    --border: #51375d;
+    --green: #8bd8b3;
+    --shadow: 0 12px 35px rgba(0, 0, 0, .2);
+    --focus: #ffb4cb;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  transition: background .2s, color .2s;
+}
+
+a {
+  color: var(--pink);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.wrap {
+  width: min(100% - 44px, 1000px);
+  margin-inline: auto;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: -.025em;
+}
+
+h1 {
+  font-size: clamp(2.3rem, 5vw, 3.8rem);
+}
+
+h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+}
+
+p {
+  margin-top: 0;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.logo span {
+  color: var(--pink);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-links a {
+  font-size: .93rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-links a:not(.btn) {
+  color: var(--muted);
+}
+
+.nav-links a:not(.btn):hover {
+  color: var(--pink);
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 25px;
+  background: var(--pink);
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.4;
+  transition: background .2s, transform .2s;
+}
+
+.btn:hover {
+  background: var(--pink-hover);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.btn.small {
+  padding: 9px 17px;
+  font-size: .9rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+  gap: 55px;
+  padding: 65px 0 85px;
+}
+
+.hero h1 em {
+  color: var(--pink);
+  font-style: normal;
+}
+
+.hero p {
+  max-width: 550px;
+  margin: 22px 0 28px;
+  color: var(--muted);
+  font-size: 1.13rem;
+}
+
+.note {
+  display: block;
+  margin-top: 13px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+figure {
+  margin: 0;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  max-width: 290px;
+  filter: drop-shadow(0 12px 18px rgba(201, 58, 107, .09));
+}
+
+figcaption {
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+section {
+  padding: 55px 0;
+}
+
+.lead {
+  max-width: 640px;
+  margin: 0 0 30px;
+  color: var(--muted);
+}
+
+.feat {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.feat li {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.feat b {
+  display: block;
+  margin-bottom: 7px;
+  font-family: Georgia, serif;
+  font-size: 1.18rem;
+}
+
+.feat span {
+  color: var(--muted);
+  font-size: .96rem;
+}
+
+.aviso {
+  margin-top: 30px;
+  padding: 18px 22px;
+  background: var(--pink-soft);
+  border-radius: 14px;
+  font-size: .95rem;
+}
+
+.privacy {
+  padding: 40px;
+  background: var(--pink-soft);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+}
+
+.privacy p {
+  max-width: 680px;
+  margin-bottom: 14px;
+}
+
+.privacy p:last-child {
+  margin-bottom: 0;
+}
+
+.privacy strong {
+  color: var(--pink);
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.box {
+  padding: 27px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.box ol {
+  padding-left: 22px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.box li {
+  margin-bottom: 9px;
+}
+
+.box p {
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.details-list {
+  max-width: 800px;
+}
+
+details {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  list-style-position: outside;
+}
+
+details p {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+.final {
+  padding: 65px 20px;
+  text-align: center;
+}
+
+.final p {
+  max-width: 560px;
+  margin: 16px auto 25px;
+  color: var(--muted);
+}
+
+footer {
+  padding: 35px 0 45px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: .9rem;
+  text-align: center;
+}
+
+.footer-brand {
+  margin-bottom: 14px;
+  color: var(--text);
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+footer a {
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+.footer-note {
+  max-width: 720px;
+  margin: 18px auto 0;
+  font-size: .82rem;
+}
+
+@media (max-width: 760px) {
+  .wrap {
+    width: min(100% - 34px, 600px);
+  }
+
+  nav {
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a:not(.btn) {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 35px 0 55px;
+    text-align: center;
+  }
+
+  .hero figure {
+    order: -1;
+  }
+
+  .hero figure svg {
+    max-width: 210px;
+  }
+
+  .hero p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  section {
+    padding: 40px 0;
+  }
+
+  .feat,
+  .two {
+    grid-template-columns: 1fr;
+  }
+
+  .privacy {
+    padding: 27px 22px;
+  }
+
+  .final {
+    padding: 50px 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .logo {
+    font-size: 1.4rem;
+  }
+
+  .nav-links .btn {
+    padding: 8px 12px;
+    font-size: .82rem;
+  }
+
+  h1 {
+    font-size: 2.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
 </style>
 </head>
+
 <body>
+
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
 <div class="wrap">
-<nav><div class="logo"><span>✿</span> Florecer</div><a class="btn small" href="https://florecer-pi.vercel.app/" target="_blank" rel="noopener">Probar la app</a></nav>
+
+<nav aria-label="Navegación principal">
+  <a class="logo" href="#" aria-label="Florecer, inicio">
+    <span aria-hidden="true">✿</span> Florecer
+  </a>
+
+  <div class="nav-links">
+    <a href="#funciones">Funciones</a>
+    <a href="#privacidad">Privacidad</a>
+    <a href="#instalar">Instalación</a>
+    <a class="btn small" href="https://florecer-pi.vercel.app/">
+      Probar la app
+    </a>
+  </div>
+</nav>
+
+</div>
+
+<main id="contenido">
+
+<div class="wrap">
 
 <header class="hero">
-<div>
-<h1>Anotá tu ciclo <em>sin regalarle tus datos</em> a nadie</h1>
-<p>Florecer es una app chiquita para registrar tu período y ver cuándo viene el próximo. No te pide cuenta, no usa la nube y no tiene publicidad: todo queda guardado en tu celular.</p>
-<a class="btn" href="https://florecer-pi.vercel.app/" target="_blank" rel="noopener">Probar Florecer</a>
-<span class="note">Sin registrarte. Se abre desde el navegador y se instala en un minuto.</span>
-</div>
-<figure>
-<svg viewBox="0 0 200 200" role="img" aria-label="Círculo que representa un ciclo, con tramos de período y días fértiles">
-<circle cx="100" cy="100" r="80" fill="none" stroke="var(--pink-soft)" stroke-width="16"/>
-<circle cx="100" cy="100" r="80" fill="none" stroke="#c93a6b" stroke-width="16" stroke-linecap="round" stroke-dasharray="120 503" transform="rotate(-100 100 100)"/>
-<circle cx="100" cy="100" r="80" fill="none" stroke="#2f9e72" stroke-width="16" stroke-linecap="round" stroke-dasharray="110 503" transform="rotate(60 100 100)"/>
-<g transform="translate(100 100)" fill="#c93a6b"><ellipse rx="9" ry="22" cy="-20"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(72)"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(144)"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(216)"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(288)"/><circle r="8" fill="#e9a93c"/></g>
-</svg>
-<figcaption>Tu ciclo en un vistazo</figcaption>
-</figure>
+
+  <div>
+    <h1>Anotá tu ciclo <em>sin regalar tus datos</em></h1>
+
+    <p>
+      Florecer es una aplicación sencilla para registrar tu período,
+      conocer tus próximas fechas y entender mejor tu ciclo menstrual.
+      Sin crear una cuenta y sin publicidad.
+    </p>
+
+    <a class="btn" href="https://florecer-pi.vercel.app/">
+      Probar Florecer
+    </a>
+
+    <span class="note">
+      Sin registrarte. Se abre desde el navegador y podés instalarla
+      en la pantalla de inicio.
+    </span>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 200 200" role="img"
+         aria-labelledby="grafico-title grafico-desc">
+
+      <title id="grafico-title">Representación del ciclo menstrual</title>
+      <desc id="grafico-desc">
+        Un círculo con diferentes tramos que representan las etapas del ciclo.
+      </desc>
+
+      <circle cx="100" cy="100" r="80"
+              fill="none" stroke="var(--pink-soft)" stroke-width="16"/>
+
+      <circle cx="100" cy="100" r="80"
+              fill="none" stroke="var(--pink)" stroke-width="16"
+              stroke-linecap="round"
+              stroke-dasharray="120 503"
+              transform="rotate(-100 100 100)"/>
+
+      <circle cx="100" cy="100" r="80"
+              fill="none" stroke="var(--green)" stroke-width="16"
+              stroke-linecap="round"
+              stroke-dasharray="110 503"
+              transform="rotate(60 100 100)"/>
+
+      <g transform="translate(100 100)" fill="var(--pink)">
+        <ellipse rx="9" ry="22" cy="-20"/>
+        <ellipse rx="9" ry="22" cy="-20" transform="rotate(72)"/>
+        <ellipse rx="9" ry="22" cy="-20" transform="rotate(144)"/>
+        <ellipse rx="9" ry="22" cy="-20" transform="rotate(216)"/>
+        <ellipse rx="9" ry="22" cy="-20" transform="rotate(288)"/>
+        <circle r="8" fill="#e9a93c"/>
+      </g>
+    </svg>
+
+    <figcaption>Tu ciclo en un vistazo</figcaption>
+  </figure>
+
 </header>
+
 </div>
 
-<section id="funciones"><div class="wrap">
-<h2>Qué hace Florecer</h2>
-<p class="lead">Lo justo para llevar tu ciclo al día, sin llenarte de pantallas.</p>
-<ul class="feat">
-<li><b>Calcula tus fechas</b><span>Con tus propios registros estima el próximo período, la ovulación y la ventana fértil.</span></li>
-<li><b>Te deja anotar cómo estás</b><span>Flujo, ánimo, energía, síntomas (cólicos, hinchazón, antojos) y una nota corta si querés.</span></li>
-<li><b>Muestra todo en un calendario</b><span>Ves el mes completo y podés sumar fechas importantes con recordatorio.</span></li>
-<li><b>Se adapta a vos</b><span>Cambiás la duración de tu ciclo y de tu período, y elegís tema claro, oscuro o automático.</span></li>
-<li><b>Tiene bloqueo con PIN</b><span>Para que nadie más abra la app desde tu teléfono.</span></li>
-<li><b>Te deja hacer backup</b><span>Exportás tus datos y los importás si cambiás de celular.</span></li>
-</ul>
-<div class="aviso"><b>Importante:</b> Estimaciones orientativas; no sustituye consejo médico ni método anticonceptivo.</div>
-</div></section>
+<section id="funciones">
+<div class="wrap">
 
-<section><div class="wrap">
-<div class="privacy">
-<h2>Tus datos se quedan con vos</h2>
-<p>Todo lo que anotás se guarda solo en tu celular. No viaja a ningún servidor, no hay cuenta y no vendemos nada de lo que registrás.</p>
-<p>Un detalle honesto: el PIN impide que otra persona abra la app, pero no cifra los datos. Por eso, si cambiás de teléfono, acordate de hacer un backup desde Configuración.</p>
+  <h2>Qué hace Florecer</h2>
+
+  <p class="lead">
+    Lo justo para llevar tu ciclo al día, sin llenarte de pantallas
+    ni complicaciones.
+  </p>
+
+  <ul class="feat">
+
+    <li>
+      <b>Calcula tus fechas</b>
+      <span>
+        Utiliza tus registros para estimar el próximo período,
+        la ovulación y la ventana fértil.
+      </span>
+    </li>
+
+    <li>
+      <b>Te deja anotar cómo estás</b>
+      <span>
+        Registrá flujo, ánimo, energía, síntomas como cólicos,
+        hinchazón y antojos, y agregá notas personales.
+      </span>
+    </li>
+
+    <li>
+      <b>Un calendario completo</b>
+      <span>
+        Consultá tus registros mensuales y agregá fechas importantes
+        con recordatorios.
+      </span>
+    </li>
+
+    <li>
+      <b>Se adapta a vos</b>
+      <span>
+        Configurá la duración de tu ciclo y de tu período,
+        y elegí entre tema claro, oscuro o automático.
+      </span>
+    </li>
+
+    <li>
+      <b>Bloqueo con PIN</b>
+      <span>
+        Protegé el acceso a la aplicación desde tu teléfono.
+      </span>
+    </li>
+
+    <li>
+      <b>Copias de seguridad</b>
+      <span>
+        Exportá tus registros e importalos cuando cambies de dispositivo.
+      </span>
+    </li>
+
+  </ul>
+
+  <div class="aviso">
+    <strong>Importante:</strong>
+    Las fechas y ventanas fértiles son estimaciones orientativas.
+    Florecer no sustituye el consejo médico ni debe utilizarse
+    como método anticonceptivo.
+  </div>
+
 </div>
-</div></section>
+</section>
 
-<section id="instalar"><div class="wrap">
-<h2>Cómo instalarla</h2>
-<p class="lead">Florecer funciona desde el navegador, sin pasar por una tienda de apps. Si la instalás en tu pantalla de inicio, queda como cualquier otra app.</p>
-<div class="two">
-<div class="box"><h3>En Android</h3><ol><li>Abrí Florecer en Chrome.</li><li>Tocá el menú (los tres puntos).</li><li>Elegí “Instalar app” o “Agregar a pantalla de inicio”.</li></ol></div>
-<div class="box"><h3>En iPhone</h3><ol><li>Abrí Florecer en Safari.</li><li>Tocá el botón Compartir.</li><li>Elegí “Agregar a pantalla de inicio”.</li></ol><p style="margin:10px 0 0;color:var(--muted);font-size:.92rem">Conviene instalarla: si la usás solo desde Safari, el navegador puede borrar los datos después de unos días sin abrirla.</p></div>
+<section id="privacidad">
+<div class="wrap">
+
+  <div class="privacy">
+
+    <h2>Tus datos son tuyos</h2>
+
+    <p>
+      Florecer está diseñada para guardar tus registros en el
+      almacenamiento local de tu dispositivo. No necesitás crear
+      una cuenta ni compartir tus datos personales con nosotros.
+    </p>
+
+    <p>
+      <strong>Sin publicidad y sin cuenta.</strong>
+      La página de presentación puede utilizar servicios de alojamiento
+      web, pero eso no significa que los registros de tu ciclo se
+      envíen a esos servicios.
+    </p>
+
+    <p>
+      <strong>Una aclaración importante:</strong>
+      el PIN protege el acceso a la aplicación, pero no cifra por sí
+      mismo los datos almacenados. Si cambiás de teléfono o borrás
+      los datos del navegador, podés perder tus registros.
+      Por eso recomendamos realizar copias de seguridad periódicas.
+    </p>
+
+  </div>
+
 </div>
-<p style="margin-top:24px"><a class="btn" href="https://florecer-pi.vercel.app/" target="_blank" rel="noopener">Abrir Florecer</a></p>
-</div></section>
+</section>
 
-<section id="preguntas"><div class="wrap">
-<h2>Preguntas frecuentes</h2>
-<details><summary>¿Dónde se guardan mis datos?</summary><p>En tu celular, dentro del navegador. No se envían a ningún servidor ni hay cuentas.</p></details>
-<details><summary>¿Qué pasa si cambio de celular?</summary><p>Los datos no se mudan solos. Antes de cambiar, exportá un backup desde Configuración y después importalo en el teléfono nuevo.</p></details>
-<details><summary>¿Y si borro los datos del navegador?</summary><p>Se borran también los registros de Florecer. Por eso conviene hacer backups de vez en cuando.</p></details>
-<details><summary>¿Es gratis?</summary><p>Por ahora sí, podés usarla sin pagar.</p></details>
-<details><summary>¿Reemplaza a un médico o evita un embarazo?</summary><p>No. Las fechas son estimaciones basadas en tus registros: no sustituyen consejo médico ni son un método anticonceptivo.</p></details>
-</div></section>
+<section id="instalar">
+<div class="wrap">
 
-<div class="wrap final">
-<h2>Probala y contanos qué te parece</h2>
-<p>Es una app joven y queremos mejorarla con tu opinión.</p>
-<a class="btn" href="https://florecer-pi.vercel.app/" target="_blank" rel="noopener">Probar Florecer</a>
+  <h2>Cómo instalar Florecer</h2>
+
+  <p class="lead">
+    Funciona desde el navegador, sin necesidad de descargarla
+    desde una tienda de aplicaciones.
+  </p>
+
+  <div class="two">
+
+    <div class="box">
+
+      <h3>En Android</h3>
+
+      <ol>
+        <li>Abrí Florecer en Google Chrome.</li>
+        <li>Tocá el menú de los tres puntos.</li>
+        <li>Elegí "Instalar app" o "Agregar a pantalla de inicio".</li>
+        <li>Confirmá la instalación.</li>
+      </ol>
+
+    </div>
+
+    <div class="box">
+
+      <h3>En iPhone</h3>
+
+      <ol>
+        <li>Abrí Florecer en Safari.</li>
+        <li>Tocá el botón Compartir.</li>
+        <li>Elegí "Agregar a pantalla de inicio".</li>
+        <li>Confirmá con "Agregar".</li>
+      </ol>
+
+      <p>
+        Para conservar tus registros, evitá borrar los datos del sitio
+        y realizá copias de seguridad periódicas.
+      </p>
+
+    </div>
+
+  </div>
+
+  <p style="margin-top:28px">
+    <a class="btn" href="https://florecer-pi.vercel.app/">
+      Abrir Florecer
+    </a>
+  </p>
+
 </div>
+</section>
 
-<footer><div class="wrap">
-<div class="made"><img src="gcsoft-logo.png" alt="" width="60" height="34" onerror="this.remove()"><span>Hecha en Argentina por GC Soft</span></div><br>
-<a href="mailto:TU-MAIL">gcsoft.r4@gmail.com</a>
-<!-- TODO: cuando tengas mail e Instagram, descomentá y completá
-· <a href="https:///TU-USUARIO">Instagram</a><br>
--->
-© 2026 🌸 Florecer · Florecer es una herramienta de seguimiento y estimaciones orientativas; no sustituye consejo médico ni método anticonceptivo.
-</div></footer>
+<section id="preguntas">
+<div class="wrap">
+
+  <h2>Preguntas frecuentes</h2>
+
+  <div class="details-list">
+
+    <details>
+      <summary>¿Dónde se guardan mis datos?</summary>
+      <p>
+        La aplicación está diseñada para almacenar tus registros
+        localmente en el dispositivo. No necesitás crear una cuenta.
+      </p>
+    </details>
+
+    <details>
+      <summary>¿Qué pasa si cambio de celular?</summary>
+      <p>
+        Los datos no se trasladan automáticamente. Antes de cambiar
+        de teléfono, exportá una copia de seguridad desde Configuración
+        y luego importala en el nuevo dispositivo.
+      </p>
+    </details>
+
+    <details>
+      <summary>¿Qué pasa si borro los datos del navegador?</summary>
+      <p>
+        Podés perder todos los registros guardados localmente.
+        Por eso es importante realizar copias de seguridad.
+      </p>
+    </details>
+
+    <details>
+      <summary>¿El PIN cifra mis datos?</summary>
+      <p>
+        No. El PIN es una protección de acceso, pero no reemplaza
+        el cifrado de los datos almacenados.
+      </p>
+    </details>
+
+    <details>
+      <summary>¿Florecer es gratuita?</summary>
+      <p>
+        Sí, actualmente podés utilizarla sin pagar.
+      </p>
+    </details>
+
+    <details>
+      <summary>¿Necesito conexión a Internet?</summary>
+      <p>
+        La disponibilidad sin conexión depende de la instalación
+        y configuración de la aplicación. Una vez instalada,
+        algunas funciones pueden estar disponibles sin conexión.
+      </p>
+    </details>
+
+    <details>
+      <summary>¿Sirve para evitar un embarazo?</summary>
+      <p>
+        No. Las estimaciones de ovulación y días fértiles no son
+        suficientemente fiables para utilizarse como anticonceptivo.
+      </p>
+    </details>
+
+    <details>
+      <summary>¿Reemplaza una consulta médica?</summary>
+      <p>
+        No. Florecer es una herramienta de seguimiento personal
+        y no realiza diagnósticos ni reemplaza la atención médica.
+      </p>
+    </details>
+
+  </div>
+
+</div>
+</section>
+
+<section class="final">
+<div class="wrap">
+
+  <h2>Tu ciclo, a tu manera.</h2>
+
+  <p>
+    Conocé mejor tu cuerpo, registrá tus fechas y mantené
+    el control de tu información personal.
+  </p>
+
+  <a class="btn" href="https://florecer-pi.vercel.app/">
+    Empezar a usar Florecer
+  </a>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">
+
+  <div class="footer-brand">
+    ✿ Florecer
+  </div>
+
+  <p>
+    Una aplicación desarrollada en Argentina por GC Soft.
+  </p>
+
+  <p>
+    Contacto:
+    <a href="mailto:gcsoft.r4@gmail.com">
+      gcsoft.r4@gmail.com
+    </a>
+  </p>
+
+  <p class="footer-note">
+    Florecer es una herramienta de seguimiento menstrual
+    con estimaciones orientativas. No sustituye el consejo
+    médico, el diagnóstico profesional ni los métodos anticonceptivos.
+  </p>
+
+  <p style="margin:22px 0 0">
+    © 2026 Florecer · GC Soft
+  </p>
+
+</div>
+</footer>
+
 </body>
 </html>

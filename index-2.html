@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Florecer · Registrá tu ciclo sin regalar tus datos</title>
+<meta name="description" content="Florecer es una app para anotar tu período y ver cuándo viene el próximo. Sin cuenta, sin nube y sin publicidad: todo queda en tu celular.">
+<meta name="theme-color" content="#fff6f8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Florecer · Registrá tu ciclo sin regalar tus datos">
+<meta property="og:description" content="Sin cuenta, sin nube y sin publicidad. Todo queda en tu celular.">
+<!-- TODO: subí una imagen de 1200x630 y descomentá estas dos líneas para que WhatsApp e Instagram muestren vista previa
+<meta property="og:image" content="https://cdruetta.github.io/florecer-landing/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- TODO: medición que respeta la privacidad (Plausible). Creá tu cuenta, poné tu dominio y descomentá:
+<script defer data-domain="TU-DOMINIO" src="https://plausible.io/js/script.js"></script>
+-->
+<style>
+:root{--bg:#fff8f5;--surface:#ffffff;--text:#2b1630;--muted:#6a5570;--pink:#c93a6b;--pink-soft:#fbe6ec;--border:#efd5dc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1226;--surface:#2a1a36;--text:#fbeef3;--muted:#c9b5d0;--pink:#f06a97;--pink-soft:#3b2148;--border:#432a52;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1226;--surface:#2a1a36;--text:#fbeef3;--muted:#c9b5d0;--pink:#f06a97;--pink-soft:#3b2148;--border:#432a52;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",system-ui,sans-serif;line-height:1.7;font-size:1.05rem}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;margin:0}
+a{color:var(--pink)}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-family:Fraunces,Georgia,serif;font-size:1.5rem;font-weight:600}
+.logo span{color:var(--pink)}
+.btn{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;font-weight:700;padding:13px 26px;border-radius:12px;transition:opacity .2s}
+.btn:hover{opacity:.88}
+.btn.small{padding:9px 18px;font-size:.95rem}
+:root[data-theme="dark"] .btn,:root:not([data-theme="light"]) .btn{color:#1d1226}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .btn{color:#fff}}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center;padding:36px 0 64px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.3rem)}
+.hero h1 em{color:var(--pink)}
+.hero p{color:var(--muted);font-size:1.15rem;margin:18px 0 26px;max-width:520px}
+.note{display:block;color:var(--muted);font-size:.9rem;margin-top:12px}
+figure{margin:0;text-align:center}
+figure svg{width:100%;max-width:250px}
+figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
+section{padding:44px 0}
+h2{font-size:clamp(1.6rem,3.6vw,2.2rem);margin-bottom:16px}
+.lead{color:var(--muted);max-width:600px;margin:0 0 26px}
+ul.feat{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+ul.feat li{padding-left:18px;border-left:3px solid var(--pink-soft)}
+ul.feat b{font-family:Fraunces,Georgia,serif;font-size:1.15rem;font-weight:600;display:block}
+ul.feat span{color:var(--muted)}
+.aviso{background:var(--pink-soft);border-radius:14px;padding:16px 20px;margin-top:28px;font-size:.98rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
+.box h3{font-size:1.2rem;margin-bottom:10px}
+.box ol,.box ul{margin:0;padding-left:20px;color:var(--muted)}
+.box li{margin-bottom:6px}
+.privacy{background:var(--pink-soft);border-radius:20px;padding:38px 30px}
+.privacy p{max-width:620px;margin:0 0 12px}
+.privacy p:last-child{margin:0}
+details{border-bottom:1px solid var(--border);padding:14px 0}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);margin:10px 0 0}
+.final{text-align:center;padding:50px 0 60px}
+.final p{color:var(--muted);margin:0 0 22px}
+footer{border-top:1px solid var(--border);padding:28px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
+.made{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.made img{height:34px;width:auto;border-radius:6px;background:#fff}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}.hero{text-align:center}.hero p{margin-left:auto;margin-right:auto}figure{order:-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo"><span>✿</span> Florecer</div><a class="btn small" href="https://florecer-pi.vercel.app/" target="_blank" rel="noopener">Probar la app</a></nav>
+
+<header class="hero">
+<div>
+<h1>Anotá tu ciclo <em>sin regalarle tus datos</em> a nadie</h1>
+<p>Florecer es una app chiquita para registrar tu período y ver cuándo viene el próximo. No te pide cuenta, no usa la nube y no tiene publicidad: todo queda guardado en tu celular.</p>
+<a class="btn" href="https://florecer-pi.vercel.app/" target="_blank" rel="noopener">Probar Florecer</a>
+<span class="note">Sin registrarte. Se abre desde el navegador y se instala en un minuto.</span>
+</div>
+<figure>
+<svg viewBox="0 0 200 200" role="img" aria-label="Círculo que representa un ciclo, con tramos de período y días fértiles">
+<circle cx="100" cy="100" r="80" fill="none" stroke="var(--pink-soft)" stroke-width="16"/>
+<circle cx="100" cy="100" r="80" fill="none" stroke="#c93a6b" stroke-width="16" stroke-linecap="round" stroke-dasharray="120 503" transform="rotate(-100 100 100)"/>
+<circle cx="100" cy="100" r="80" fill="none" stroke="#2f9e72" stroke-width="16" stroke-linecap="round" stroke-dasharray="110 503" transform="rotate(60 100 100)"/>
+<g transform="translate(100 100)" fill="#c93a6b"><ellipse rx="9" ry="22" cy="-20"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(72)"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(144)"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(216)"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(288)"/><circle r="8" fill="#e9a93c"/></g>
+</svg>
+<figcaption>Tu ciclo en un vistazo</figcaption>
+</figure>
+</header>
+</div>
+
+<section id="funciones"><div class="wrap">
+<h2>Qué hace Florecer</h2>
+<p class="lead">Lo justo para llevar tu ciclo al día, sin llenarte de pantallas.</p>
+<ul class="feat">
+<li><b>Calcula tus fechas</b><span>Con tus propios registros estima el próximo período, la ovulación y la ventana fértil.</span></li>
+<li><b>Te deja anotar cómo estás</b><span>Flujo, ánimo, energía, síntomas (cólicos, hinchazón, antojos) y una nota corta si querés.</span></li>
+<li><b>Muestra todo en un calendario</b><span>Ves el mes completo y podés sumar fechas importantes con recordatorio.</span></li>
+<li><b>Se adapta a vos</b><span>Cambiás la duración de tu ciclo y de tu período, y elegís tema claro, oscuro o automático.</span></li>
+<li><b>Tiene bloqueo con PIN</b><span>Para que nadie más abra la app desde tu teléfono.</span></li>
+<li><b>Te deja hacer backup</b><span>Exportás tus datos y los importás si cambiás de celular.</span></li>
+</ul>
+<div class="aviso"><b>Importante:</b> Estimaciones orientativas; no sustituye consejo médico ni método anticonceptivo.</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="privacy">
+<h2>Tus datos se quedan con vos</h2>
+<p>Todo lo que anotás se guarda solo en tu celular. No viaja a ningún servidor, no hay cuenta y no vendemos nada de lo que registrás.</p>
+<p>Un detalle honesto: el PIN impide que otra persona abra la app, pero no cifra los datos. Por eso, si cambiás de teléfono, acordate de hacer un backup desde Configuración.</p>
+</div>
+</div></section>
+
+<section id="instalar"><div class="wrap">
+<h2>Cómo instalarla</h2>
+<p class="lead">Florecer funciona desde el navegador, sin pasar por una tienda de apps. Si la instalás en tu pantalla de inicio, queda como cualquier otra app.</p>
+<div class="two">
+<div class="box"><h3>En Android</h3><ol><li>Abrí Florecer en Chrome.</li><li>Tocá el menú (los tres puntos).</li><li>Elegí “Instalar app” o “Agregar a pantalla de inicio”.</li></ol></div>
+<div class="box"><h3>En iPhone</h3><ol><li>Abrí Florecer en Safari.</li><li>Tocá el botón Compartir.</li><li>Elegí “Agregar a pantalla de inicio”.</li></ol><p style="margin:10px 0 0;color:var(--muted);font-size:.92rem">Conviene instalarla: si la usás solo desde Safari, el navegador puede borrar los datos después de unos días sin abrirla.</p></div>
+</div>
+<p style="margin-top:24px"><a class="btn" href="https://florecer-pi.vercel.app/" target="_blank" rel="noopener">Abrir Florecer</a></p>
+</div></section>
+
+<section id="preguntas"><div class="wrap">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Dónde se guardan mis datos?</summary><p>En tu celular, dentro del navegador. No se envían a ningún servidor ni hay cuentas.</p></details>
+<details><summary>¿Qué pasa si cambio de celular?</summary><p>Los datos no se mudan solos. Antes de cambiar, exportá un backup desde Configuración y después importalo en el teléfono nuevo.</p></details>
+<details><summary>¿Y si borro los datos del navegador?</summary><p>Se borran también los registros de Florecer. Por eso conviene hacer backups de vez en cuando.</p></details>
+<details><summary>¿Es gratis?</summary><p>Por ahora sí, podés usarla sin pagar.</p></details>
+<details><summary>¿Reemplaza a un médico o evita un embarazo?</summary><p>No. Las fechas son estimaciones basadas en tus registros: no sustituyen consejo médico ni son un método anticonceptivo.</p></details>
+</div></section>
+
+<div class="wrap final">
+<h2>Probala y contanos qué te parece</h2>
+<p>Es una app joven y queremos mejorarla con tu opinión.</p>
+<a class="btn" href="https://florecer-pi.vercel.app/" target="_blank" rel="noopener">Probar Florecer</a>
+</div>
+
+<footer><div class="wrap">
+<div class="made"><img src="gcsoft-logo.png" alt="" width="60" height="34" onerror="this.remove()"><span>Hecha en Argentina por GC Soft</span></div><br>
+<a href="mailto:TU-MAIL">gcsoft.r4@gmail.com</a>
+<!-- TODO: cuando tengas mail e Instagram, descomentá y completá
+· <a href="https:///TU-USUARIO">Instagram</a><br>
+-->
+© 2026 🌸 Florecer · Florecer es una herramienta de seguimiento y estimaciones orientativas; no sustituye consejo médico ni método anticonceptivo.
+</div></footer>
+</body>
+</html>

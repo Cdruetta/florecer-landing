@@ -5,22 +5,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>Florecer | Seguimiento menstrual privado</title>
-
-<meta name="description" content="Registrá tu ciclo menstrual, consultá tu calendario y conocé tus próximas fechas con Florecer. Sin cuenta y sin publicidad.">
-<meta name="theme-color" content="#fff8f5">
+<title>Florecer | Registrá tu ciclo sin regalar tus datos</title>
+<meta name="description" content="Florecer es una app para anotar tu período y ver cuándo viene el próximo. Sin cuenta, sin nube y sin publicidad: todo queda en tu celular. Sin cuenta y sin publicidad.">
+<meta name="theme-color" content="#fff8f8">
 <meta name="color-scheme" content="light dark">
-
 <meta property="og:type" content="website">
 <meta property="og:title" content="Florecer | Tu ciclo, tu privacidad">
 <meta property="og:description" content="Registrá tu ciclo menstrual sin crear una cuenta ni compartir tus registros personales.">
+<meta property="og:image" content="https://cdruetta.github.io/florecer-landing/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="es_AR">
 
-<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Florecer | Tu ciclo, tu privacidad">
 <meta name="twitter:description" content="Una manera sencilla y privada de registrar tu ciclo menstrual.">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -29,7 +31,7 @@
   --surface: #ffffff;
   --text: #2b1630;
   --muted: #6a5570;
-  --pink: #b92f60;
+  --pink: #c93a6b;
   --pink-hover: #98234e;
   --pink-soft: #fbe6ec;
   --border: #efd5dc;
@@ -85,10 +87,9 @@ body {
   padding-bottom: env(safe-area-inset-bottom, 0px);
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
+  font-family: "DM Sans", system-ui, sans-serif;
   font-size: 16px;
-  line-height: 1.7;
+  line-height: 1.6;
   transition: background .2s, color .2s;
 }
 
@@ -125,7 +126,7 @@ summary:focus-visible {
 }
 
 h1, h2, h3 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Fraunces", Georgia, serif;
   font-weight: 600;
   line-height: 1.2;
   margin: 0;
@@ -162,7 +163,7 @@ nav {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 1.65rem;
   font-weight: 700;
   text-decoration: none;
@@ -293,7 +294,7 @@ section {
 .feat b {
   display: block;
   margin-bottom: 7px;
-  font-family: Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 1.18rem;
 }
 
@@ -401,7 +402,7 @@ footer {
 .footer-brand {
   margin-bottom: 14px;
   color: var(--text);
-  font-family: Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 1.15rem;
   font-weight: 700;
 }
@@ -834,6 +835,8 @@ footer a:hover {
     Conocé mejor tu cuerpo, registrá tus fechas y mantené
     el control de tu información personal.
   </p>
+  <h2>Probala y contanos qué te parece</h2>
+  <p>Es una app joven y queremos mejorarla con tu opinión.</p>
 
   <a class="btn" href="https://florecer-pi.vercel.app/">
     Empezar a usar Florecer
@@ -844,15 +847,14 @@ footer a:hover {
 
 </main>
 
-<footer>
-<div class="wrap">
+<footer><div class="wrap">
 
   <div class="footer-brand">
-    ✿ Florecer
+    🌸 Florecer
   </div>
 
   <p>
-    Una aplicación desarrollada en Argentina por GC Soft.
+    Una aplicación desarrollada en Argentina por GCsoft.
   </p>
 
   <p>
@@ -863,8 +865,8 @@ footer a:hover {
   </p>
 
   <p class="footer-note">
-    Florecer es una herramienta de seguimiento menstrual
-    con estimaciones orientativas. No sustituye el consejo
+    Florecer es una herramienta de seguimiento con 
+    estimaciones orientativas. No sustituye el consejo
     médico, el diagnóstico profesional ni los métodos anticonceptivos.
   </p>
 

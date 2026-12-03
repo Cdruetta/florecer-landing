@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Florecer · Tu ciclo, a tu ritmo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6f8;--surface:#ffffff;--text:#2b1630;--muted:#6f5a74;--pink:#e8467c;--pink-soft:#fde1ea;--green:#2fb37e;--purple:#8a5cd6;--gold:#e9a93c;--border:#f3cfdb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1226;--surface:#2a1a36;--text:#fbeef3;--muted:#c3aecb;--pink-soft:#3b2148;--border:#432a52;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1226;--surface:#2a1a36;--text:#fbeef3;--muted:#c3aecb;--pink-soft:#3b2148;--border:#432a52;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",system-ui,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-family:Fraunces,Georgia,serif;font-size:1.5rem;font-weight:600}
+.logo span{color:var(--pink)}
+.btn{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:999px;box-shadow:0 8px 24px rgba(232,70,124,.3);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--border);box-shadow:none}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 70px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem)}
+.hero h1 em{color:var(--pink);font-style:italic}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:480px;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.tag{display:inline-block;background:var(--pink-soft);color:var(--pink);font-weight:700;font-size:.8rem;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:30px;text-align:center}
+.card svg{width:100%;max-width:280px}
+.card h3{font-size:1.3rem;margin-top:8px}
+.card p.s{color:var(--muted);margin:6px 0 0;font-size:.95rem}
+section{padding:60px 0}
+.title{text-align:center;margin-bottom:40px}
+.title h2{font-size:clamp(1.8rem,4vw,2.5rem)}
+.title p{color:var(--muted);max-width:520px;margin:12px auto 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.feat{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:26px}
+.ico{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:1.5rem;background:var(--pink-soft);margin-bottom:14px}
+.feat h3{font-size:1.15rem;margin-bottom:8px}
+.feat p{margin:0;color:var(--muted);font-size:.95rem}
+.legend{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:.9rem}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.privacy{background:var(--pink-soft);border-radius:36px;padding:50px 30px;text-align:center}
+.privacy h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:14px}
+.privacy p{max-width:560px;margin:0 auto;color:var(--muted)}
+.steps{counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:26px;position:relative}
+.step::before{counter-increment:s;content:counter(s);font-family:Fraunces,Georgia,serif;font-size:2.2rem;color:var(--pink);display:block;margin-bottom:6px}
+.step h3{font-size:1.1rem;margin-bottom:6px}
+.step p{margin:0;color:var(--muted);font-size:.95rem}
+.final{text-align:center;padding:70px 20px;border-radius:36px;background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;margin-bottom:50px}
+.final h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:12px}
+.final p{opacity:.92;max-width:480px;margin:0 auto 26px}
+.final .btn{background:#fff;color:#b3245a;box-shadow:none}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 0 40px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-left:auto;margin-right:auto}.cta{justify-content:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo"><span>✿</span> Florecer</div><a class="btn" href="#empezar">Probar ahora</a></nav>
+
+<header class="hero">
+<div>
+<span class="tag">🌸 Tu compañera de ciclo</span>
+<h1>Conocé tu ciclo, <em>florecé</em> en cada fase</h1>
+<p>Florecer te ayuda a registrar tu período, entender cómo te sentís y anticiparte a lo que viene. Simple, bonita y 100% privada.</p>
+<div class="cta"><a class="btn" href="#empezar">Empezar ahora</a><a class="btn ghost" href="#funciones">Ver funciones</a></div>
+</div>
+<div class="card">
+<svg viewBox="0 0 200 200" role="img" aria-label="Ciclo menstrual en un círculo con una flor">
+<circle cx="100" cy="100" r="80" fill="none" stroke="var(--pink-soft)" stroke-width="16"/>
+<circle cx="100" cy="100" r="80" fill="none" stroke="#e8467c" stroke-width="16" stroke-linecap="round" stroke-dasharray="120 503" transform="rotate(-100 100 100)"/>
+<circle cx="100" cy="100" r="80" fill="none" stroke="#2fb37e" stroke-width="16" stroke-linecap="round" stroke-dasharray="110 503" transform="rotate(60 100 100)"/>
+<g transform="translate(100 100)" fill="#e8467c"><ellipse rx="9" ry="24" cy="-22"/><ellipse rx="9" ry="24" cy="-22" transform="rotate(60)"/><ellipse rx="9" ry="24" cy="-22" transform="rotate(120)"/><ellipse rx="9" ry="24" cy="-22" transform="rotate(180)"/><ellipse rx="9" ry="24" cy="-22" transform="rotate(240)"/><ellipse rx="9" ry="24" cy="-22" transform="rotate(300)"/><circle r="9" fill="#e9a93c"/></g>
+</svg>
+<h3>Empecemos por tu último período</h3>
+<p class="s">Registrá cuándo empezó y calculamos el resto.</p>
+</div>
+</header>
+</div>
+
+<section id="funciones"><div class="wrap">
+<div class="title"><h2>Todo lo que necesitás, nada que te sobre</h2><p>Pensada para que registrar tu día lleve segundos, no minutos.</p></div>
+<div class="grid">
+<div class="feat"><div class="ico">🌙</div><h3>Predicción de tu ciclo</h3><p>Próximo período, ovulación y ventana fértil calculados a partir de tus propios datos.</p></div>
+<div class="feat"><div class="ico">💗</div><h3>¿Cómo te sentís hoy?</h3><p>Anotá flujo, ánimo, energía y síntomas como cólicos, hinchazón o antojos. Con una nota si querés.</p></div>
+<div class="feat"><div class="ico">📅</div><h3>Calendario claro</h3><p>Mirá todo el mes de un vistazo y agregá fechas importantes con recordatorio.</p></div>
+<div class="feat"><div class="ico">🔔</div><h3>Recordatorios amables</h3><p>Avisos suaves para que no te tome por sorpresa. Los activás o apagás cuando quieras.</p></div>
+<div class="feat"><div class="ico">🎛️</div><h3>A tu medida</h3><p>Ajustá la duración de tu ciclo y de tu período, y elegí tema claro, oscuro o automático.</p></div>
+<div class="feat"><div class="ico">🔒</div><h3>Bloqueo con PIN</h3><p>Protegé tu información con un PIN y bloqueo automático al salir de la app.</p></div>
+</div>
+<div class="legend"><span><i class="dot" style="background:#e8467c"></i>Período</span><span><i class="dot" style="background:#2fb37e"></i>Fértil</span><span><i class="dot" style="background:#8a5cd6"></i>Ovulación</span><span><i class="dot" style="background:#e9a93c"></i>Fecha importante</span></div>
+</div></section>
+
+<section><div class="wrap">
+<div class="privacy">
+<div class="ico" style="margin:0 auto 16px;background:var(--surface)">🛡️</div>
+<h2>Tu cuerpo, tus datos, tu decisión</h2>
+<p>Todo lo que registrás se guarda solo en tu dispositivo. Sin cuentas obligatorias, sin vender información, sin que nadie más lo vea.</p>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="title"><h2>Tres pasos y listo</h2></div>
+<div class="grid steps">
+<div class="step"><h3>Registrá tu último período</h3><p>Elegí la fecha de inicio y Florecer arma tu ciclo.</p></div>
+<div class="step"><h3>Contanos cómo te sentís</h3><p>Un registro diario rápido, cuando tengas ganas.</p></div>
+<div class="step"><h3>Anticipate</h3><p>Mirá tus próximos días clave y organizate con calma.</p></div>
+</div>
+</div></section>
+
+<div class="wrap" id="empezar">
+<div class="final">
+<h2>Es hora de florecer</h2>
+<p>Empezá a escucharte y a entender tu ciclo, un día a la vez.</p>
+<a class="btn" href="#">Abrir Florecer</a>
+</div>
+<footer>© 2026 Florecer · Hecha con cariño 🌸<br>Florecer es una herramienta de seguimiento y no reemplaza la consulta médica.</footer>
+</div>
+</body>
+</html>
